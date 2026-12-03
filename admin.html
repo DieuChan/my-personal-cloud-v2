@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Quản trị – My Personal Cloud</title><meta name="description" content="Quản lý ảnh, album và tags."><meta property="og:title" content="Quản trị – My Personal Cloud"><meta property="og:description" content="Quản lý ảnh, album và tags."><meta name="robots" content="noindex"><link rel="stylesheet" href="css/main.css"><script src="js/theme.js"></script></head><body>
+<main class="wrap">
+<div id="denied" hidden class="empty err">Bạn cần đăng nhập bằng tài khoản quản trị. <a href="login.html">Đăng nhập</a></div>
+<div id="app" hidden>
+<div class="row"><h1>Quản trị</h1><button id="logout" class="btn ghost sm">Đăng xuất</button></div>
+<div id="stats" class="stats"></div>
+<h2>Tải ảnh lên</h2>
+<div class="panel"><div class="bar-f"><select id="uAlbum" aria-label="Album"></select><input id="uTags" placeholder="Tags, cách nhau bằng dấu phẩy"></div>
+<label id="drop" class="drop">Chọn hoặc kéo thả ảnh vào đây (JPG, PNG, WebP, tối đa 10 MB mỗi ảnh)<input id="files" type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" multiple hidden></label>
+<ul id="queue" class="queue"></ul><button id="uGo" class="btn">Tải lên</button></div>
+<h2>Ảnh</h2><div class="tw"><table><thead><tr><th></th><th>Ảnh</th><th>Album</th><th>Tags</th><th>Trạng thái</th><th></th></tr></thead><tbody id="photoRows"></tbody></table></div>
+<h2>Album</h2><form id="albumForm" class="bar-f"><input name="aTitle" required placeholder="Tên album"><input name="aDesc" placeholder="Mô tả (không bắt buộc)"><button class="btn sm">Tạo album</button></form><ul id="albumList" class="list"></ul>
+<h2>Tags</h2><ul id="tagList" class="list"></ul>
+</div></main>
+<dialog id="editDlg"><form id="editForm" class="panel"><h2>Sửa ảnh</h2><input id="eId" type="hidden"><label>Tên<input id="eTitle" required></label><label>Mô tả<textarea id="eDesc" rows="3"></textarea></label><label>Album<select id="eAlbum"></select></label><label>Tags<input id="eTags" placeholder="du-lich, bien"></label><label class="chk"><input id="ePublic" type="checkbox"> Công khai</label><label class="chk"><input id="eFeat" type="checkbox"> Ảnh nổi bật trên trang chủ</label><div class="row"><button type="button" id="eCancel" class="btn ghost">Hủy</button><button class="btn">Lưu thay đổi</button></div></form></dialog>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><script src="js/config.js"></script><script src="js/supabase.js"></script><script src="js/upload.js"></script>
+<script src="js/admin.js"></script>
+</body></html>

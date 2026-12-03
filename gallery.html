@@ -1,0 +1,7 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Thư viện – My Personal Cloud</title><meta name="description" content="Tìm kiếm và lọc ảnh theo album, tags, thời gian."><meta property="og:title" content="Thư viện – My Personal Cloud"><meta property="og:description" content="Tìm kiếm và lọc ảnh theo album, tags, thời gian."><link rel="stylesheet" href="css/main.css"><script src="js/theme.js"></script></head><body>
+<main class="wrap"><h1>Thư viện ảnh</h1>
+<div class="bar-f"><input id="fQ" type="search" placeholder="Tìm theo tên hoặc mô tả" aria-label="Tìm kiếm"><select id="fAlbum" aria-label="Lọc theo album"><option value="">Tất cả album</option></select><select id="fTag" aria-label="Lọc theo tag"><option value="">Tất cả tags</option></select><select id="fSort" aria-label="Sắp xếp"><option value="desc">Mới nhất trước</option><option value="asc">Cũ nhất trước</option></select><button id="shareBtn" class="btn ghost sm">Chia sẻ bộ lọc này</button></div>
+<div id="grid" class="masonry"></div><div id="msg"></div><div id="sentinel"></div></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><script src="js/config.js"></script><script src="js/supabase.js"></script><script src="js/gallery.js"></script>
+</body></html>
