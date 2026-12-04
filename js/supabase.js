@@ -15,7 +15,9 @@ function toast(msg, type = 'ok') {
 }
 async function isAdmin() {
   const { data: { session } } = await sb.auth.getSession(); if (!session) return false;
-  const { data } = await sb.from('profiles').select('is_admin').eq('id', session.user.id).maybeSingle();
+  const { data, error } = await sb.from('profiles').select('is_admin').eq('id', session.user.id).maybeSingle();
+  PC.profileError = error || null;
+  if (error) { toast('Không đọc được hồ sơ quản trị: ' + error.message, 'err'); return false; }
   return !!data?.is_admin;
 }
 function shell() {

@@ -84,6 +84,14 @@ create policy photo_tags_read on public.photo_tags for select using (
 create policy photo_tags_write on public.photo_tags for all to authenticated
   using (public.is_admin()) with check (public.is_admin());
 
+-- GRANT: project Supabase mới (từ 30/05/2026) KHÔNG tự cấp quyền Data API cho bảng mới.
+-- Thiếu phần này, mọi truy vấn từ trình duyệt sẽ bị "permission denied". RLS vẫn là lớp bảo vệ chính.
+grant usage on schema public to anon, authenticated;
+grant select on public.photos, public.albums, public.tags, public.photo_tags to anon;
+grant select, insert, update, delete on public.photos, public.albums, public.tags, public.photo_tags to authenticated;
+grant select on public.profiles to authenticated;
+grant execute on function public.is_admin() to anon, authenticated;
+
 -- Storage: bucket công khai (đọc qua URL), chỉ admin được ghi
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
 values ('photos', 'photos', true, 10485760, array['image/jpeg','image/png','image/webp'])
