@@ -1,0 +1,557 @@
+.page-content {
+  width: min(100% - var(--spacing-6), 90rem);
+  margin-inline: auto;
+  padding-block: var(--spacing-8);
+}
+
+.home-hero {
+  display: grid;
+  justify-items: center;
+  gap: var(--spacing-3);
+  max-width: none;
+  padding: clamp(var(--spacing-8), 12vw, var(--spacing-12)) var(--spacing-6);
+  background:
+    radial-gradient(
+      ellipse at 78% 12%,
+      color-mix(in srgb, var(--color-accent) 13%, transparent),
+      transparent 34rem
+    ),
+    var(--color-background-body);
+  text-align: center;
+}
+
+.home-hero h1 {
+  max-width: 16ch;
+  margin: 0;
+}
+
+.home-hero > p {
+  max-width: 62ch;
+  margin: 0;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--spacing-2);
+  margin-block-start: var(--spacing-2);
+}
+
+.content-section,
+.admin-section {
+  display: grid;
+  gap: var(--spacing-4);
+  margin-block-start: var(--spacing-10);
+}
+
+.content-section:first-child,
+.admin-section:first-of-type {
+  margin-block-start: 0;
+}
+
+.section-heading,
+.admin-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: var(--spacing-4);
+}
+
+.section-heading h2,
+.admin-heading h1 {
+  margin-block: var(--spacing-1) 0;
+}
+
+.section-heading > section,
+.admin-heading > section {
+  display: grid;
+  gap: var(--spacing-1);
+}
+
+.section-heading > section > p,
+.admin-heading > section > p {
+  margin: 0;
+}
+
+.photo-gallery {
+  columns: 4 14rem;
+  column-gap: var(--spacing-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.photo-tile {
+  position: relative;
+  break-inside: avoid;
+  margin-block-end: var(--spacing-4);
+  overflow: hidden;
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-container);
+  background: var(--color-background-muted);
+  box-shadow: var(--shadow-low);
+}
+
+.photo-link {
+  display: block;
+  color: inherit;
+}
+
+.photo-link img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition:
+    transform var(--duration-medium) var(--ease-entrance),
+    filter var(--duration-medium) var(--ease-standard);
+}
+
+.photo-tile:hover .photo-link img,
+.photo-link:focus-visible img {
+  transform: scale(1.025);
+  filter: saturate(1.06);
+}
+
+.photo-caption {
+  position: absolute;
+  inset: auto 0 0;
+  margin: 0;
+  padding: var(--spacing-8) var(--spacing-3) var(--spacing-3);
+  background: linear-gradient(
+    transparent,
+    color-mix(in srgb, var(--color-background-body) 94%, transparent)
+  );
+  color: var(--color-text-primary);
+  opacity: 0;
+  transform: translateY(var(--spacing-1));
+  transition:
+    opacity var(--duration-fast) var(--ease-entrance),
+    transform var(--duration-fast) var(--ease-entrance);
+}
+
+.photo-tile:hover .photo-caption,
+.photo-link:focus-visible .photo-caption {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.photo-lightbox-trigger {
+  position: absolute;
+  inset-block-start: var(--spacing-2);
+  inset-inline-end: var(--spacing-2);
+}
+
+.album-grid {
+  align-items: stretch;
+}
+
+.album-card {
+  height: 100%;
+  transition:
+    transform var(--duration-fast) var(--ease-entrance),
+    box-shadow var(--duration-fast) var(--ease-entrance);
+}
+
+.album-card:hover {
+  transform: translateY(calc(-1 * var(--spacing-0-5)));
+  box-shadow: var(--shadow-med);
+}
+
+.album-card > a {
+  display: grid;
+  gap: var(--spacing-2);
+  height: 100%;
+  color: inherit;
+}
+
+.album-card h3,
+.album-card p {
+  margin: 0;
+}
+
+.album-card h3 {
+  transition: color var(--duration-fast) var(--ease-entrance);
+}
+
+.album-card:hover h3 {
+  color: var(--color-text-accent);
+}
+
+.album-cover {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-element);
+  object-fit: cover;
+  background: var(--color-background-muted);
+}
+
+.album-cover-empty {
+  display: grid;
+  place-items: center;
+  margin: 0;
+  color: var(--color-text-secondary);
+}
+
+.page-intro {
+  display: grid;
+  justify-items: start;
+  gap: var(--spacing-2);
+  margin-block-end: var(--spacing-6);
+}
+
+.page-intro h1,
+.page-intro p {
+  margin: 0;
+}
+
+.page-intro p,
+.album-intro p {
+  max-width: 68ch;
+}
+
+.album-intro {
+  display: grid;
+  gap: var(--spacing-2);
+  margin-block-end: var(--spacing-5);
+  padding-inline-start: var(--spacing-4);
+  border-inline-start: var(--border-width) solid var(--color-border-emphasized);
+}
+
+.album-intro h2,
+.album-intro p {
+  margin: 0;
+}
+
+.gallery-filters {
+  display: grid;
+  grid-template-columns: minmax(14rem, 2fr) repeat(3, minmax(10rem, 1fr)) auto;
+  align-items: end;
+  gap: var(--spacing-3);
+  margin-block-end: var(--spacing-5);
+  padding: var(--spacing-4);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-container);
+  background: var(--color-background-surface);
+}
+
+.gallery-filters > * {
+  min-width: 0;
+}
+
+.gallery-sentinel {
+  min-height: var(--spacing-1);
+  margin: 0;
+}
+
+.load-state {
+  display: grid;
+  justify-items: center;
+  gap: var(--spacing-3);
+  padding: var(--spacing-8) var(--spacing-4);
+  color: var(--color-text-secondary);
+  text-align: center;
+}
+
+.load-state p {
+  margin: 0;
+}
+
+.load-state-error {
+  color: var(--color-error);
+}
+
+.photo-page {
+  max-width: 72rem;
+}
+
+.photo-navigation {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: var(--spacing-3);
+  margin-block: var(--spacing-5);
+}
+
+.photo-navigation > :last-child {
+  justify-self: end;
+}
+
+.photo-viewer-trigger {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-height: 15rem;
+  padding: var(--spacing-3);
+  border: 0;
+  border-radius: var(--radius-container);
+  background: var(--color-background-muted);
+  cursor: zoom-in;
+}
+
+.photo-viewer-trigger img {
+  width: auto;
+  max-width: 100%;
+  max-height: 76vh;
+  border-radius: var(--radius-container);
+  object-fit: contain;
+  box-shadow: var(--shadow-med);
+}
+
+.photo-details {
+  display: grid;
+  gap: var(--spacing-3);
+  max-width: 68ch;
+  margin-block-start: var(--spacing-6);
+}
+
+.photo-details h1,
+.photo-details p {
+  margin: 0;
+}
+
+.photo-details a {
+  color: var(--color-text-accent);
+}
+
+.photo-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-2);
+}
+
+.login-layout {
+  display: grid;
+  min-height: 72vh;
+  grid-template-columns: minmax(0, 1fr) minmax(20rem, 28rem);
+  align-items: center;
+  gap: clamp(var(--spacing-6), 8vw, var(--spacing-12));
+}
+
+.login-intro,
+.login-form {
+  display: grid;
+  justify-items: start;
+  gap: var(--spacing-4);
+}
+
+.login-intro h1,
+.login-intro p,
+.login-form h2,
+.login-form p {
+  margin: 0;
+}
+
+.login-intro h1 {
+  max-width: 14ch;
+}
+
+.login-intro > p {
+  max-width: 54ch;
+}
+
+.login-form {
+  width: 100%;
+  padding: var(--spacing-6);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-container);
+  background: var(--color-background-card);
+  box-shadow: var(--shadow-low);
+}
+
+.login-form > button {
+  width: 100%;
+}
+
+.admin-heading {
+  align-items: center;
+  margin-block-end: var(--spacing-6);
+}
+
+.admin-stats {
+  margin-block: var(--spacing-6);
+}
+
+.admin-stat {
+  height: 100%;
+}
+
+.admin-stat p {
+  margin: 0;
+}
+
+.admin-stat h2 {
+  margin-block: var(--spacing-2) 0;
+}
+
+.admin-section {
+  padding-block-start: var(--spacing-6);
+  border-block-start: var(--border-width) solid var(--color-border);
+}
+
+.admin-section > section > label,
+.admin-section > label {
+  max-width: 36rem;
+}
+
+.upload-queue {
+  margin-block: var(--spacing-4);
+}
+
+.upload-preview,
+.admin-photo-thumb {
+  display: block;
+  width: var(--spacing-12);
+  aspect-ratio: 1;
+  border-radius: var(--radius-element);
+  object-fit: cover;
+}
+
+.admin-table {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.admin-statuses,
+.admin-row-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-1);
+}
+
+.album-create-form,
+.admin-edit-form {
+  display: grid;
+  gap: var(--spacing-4);
+  max-width: 42rem;
+}
+
+.admin-denied {
+  display: grid;
+  justify-items: center;
+  gap: var(--spacing-4);
+}
+
+.site-footer {
+  padding: var(--spacing-6);
+  color: var(--color-text-secondary);
+  text-align: center;
+}
+
+.session-error {
+  width: min(100% - var(--spacing-6), 90rem);
+  margin: var(--spacing-3) auto 0;
+  color: var(--color-error);
+}
+
+@media (max-width: 68rem) {
+  .gallery-filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .gallery-filters > :first-child {
+    grid-column: 1 / -1;
+  }
+
+  .login-layout {
+    min-height: auto;
+    grid-template-columns: 1fr;
+  }
+
+  .login-intro {
+    max-width: 50rem;
+  }
+
+  .login-form {
+    max-width: 34rem;
+  }
+}
+
+@media (max-width: 40rem) {
+  .page-content {
+    width: min(100% - var(--spacing-4), 90rem);
+    padding-block: var(--spacing-6);
+  }
+
+  .home-hero {
+    padding: var(--spacing-8) var(--spacing-4);
+  }
+
+  .home-hero h1 {
+    font-size: clamp(var(--text-heading-2-size), 11vw, var(--text-display-2-size));
+  }
+
+  .section-heading,
+  .admin-heading {
+    align-items: start;
+  }
+
+  .section-heading {
+    flex-wrap: wrap;
+  }
+
+  .photo-gallery {
+    columns: 2 9rem;
+    column-gap: var(--spacing-2);
+  }
+
+  .photo-tile {
+    margin-block-end: var(--spacing-2);
+    border-radius: var(--radius-element);
+  }
+
+  .photo-caption {
+    padding: var(--spacing-5) var(--spacing-2) var(--spacing-2);
+    opacity: 1;
+    transform: none;
+  }
+
+  .photo-lightbox-trigger {
+    inset-block-start: var(--spacing-1);
+    inset-inline-end: var(--spacing-1);
+  }
+
+  .gallery-filters {
+    grid-template-columns: minmax(0, 1fr);
+    padding: var(--spacing-3);
+  }
+
+  .gallery-filters > :first-child {
+    grid-column: auto;
+  }
+
+  .photo-navigation {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .photo-navigation > :nth-child(2) {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    justify-self: center;
+  }
+
+  .photo-navigation > :last-child {
+    justify-self: end;
+  }
+
+  .photo-viewer-trigger {
+    min-height: 10rem;
+    padding: var(--spacing-2);
+  }
+
+  .admin-row-actions {
+    align-items: stretch;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
